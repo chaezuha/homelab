@@ -7,6 +7,7 @@
 !**/compose.yaml
 !**/compose.*.yaml
 !cron/*.crontab
+!cron/.env.example
 # Force block
 .env
 *.env

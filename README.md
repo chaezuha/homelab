@@ -22,6 +22,32 @@ Personal homelab running 8 self-hosted services in Docker, accessible remotely v
 | [Syncthing](https://syncthing.net/) | Continuous file sync between machines |
 | [Uptime Kuma](https://uptime.kuma.pet/) | Self-hosted uptime monitoring |
 
+## Minecraft servers
+Usually one server runs at a time, sometimes with a vanilla one alongside it.
+
+| Folder | Contents |
+|--------|----------|
+| `minecraft/<name>/` | Current servers |
+| `minecraft/templates/` | Starting points: `vanilla` (Paper) and `modded` (CurseForge) |
+| `minecraft/archive/` | Compose files of servers I used to run. Worlds aren't in Git |
+
+To start a new server:
+```bash
+cp -r minecraft/templates/modded minecraft/my-server
+```
+
+1. Edit the lines marked `CHANGE` in its `compose.yaml`.
+2. For modded, add a `.env` with `CF_API_KEY`.
+3. Run `docker compose up -d` in the new folder.
+
+To archive one, run this on the server so the world moves with it:
+```bash
+cd minecraft && mkdir -p archive
+(cd my-server && docker compose down) && git mv my-server archive/my-server
+```
+
+Most archived servers don't pin a version. Before starting one again, set `VERSION` or `CF_FILE_ID` to match its world, or it may upgrade.
+
 ## Scheduled jobs
 Cron jobs on the host, mostly [rclone](https://rclone.org/) syncs to [Filen](https://filen.io/) cloud storage. The crontabs live in [`cron/`](cron/).
 
@@ -35,7 +61,14 @@ Cron jobs on the host, mostly [rclone](https://rclone.org/) syncs to [Filen](htt
 
 rclone logs are written to `~/logs/`.
 
-To restore on a new machine:
+To restore on a new machine, first create `cron/.env` with the NextDNS values (it isn't in Git):
+```bash
+cp cron/.env.example cron/.env
+chmod 600 cron/.env
+nano cron/.env
+```
+
+Then install both crontabs. This replaces any existing ones:
 ```bash
 sudo crontab cron/root.crontab
 crontab cron/harley.crontab

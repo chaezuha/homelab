@@ -2,7 +2,7 @@ name: syncthing
 
 services:
   syncthing:
-    image: syncthing/syncthing
+    image: syncthing/syncthing:2
     container_name: syncthing
     environment:
       - PUID=1000

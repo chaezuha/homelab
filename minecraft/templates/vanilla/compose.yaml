@@ -1,0 +1,28 @@
+# Vanilla (Paper) template. Copy this folder, then edit the lines marked CHANGE.
+name: mc-vanilla # CHANGE: must be unique
+
+services:
+  mc:
+    image: itzg/minecraft-server:stable-java25
+    tty: true
+    stdin_open: true
+    ports:
+      - "25565:25565"
+    environment:
+      EULA: "TRUE"
+      TYPE: "PAPER"
+      # CHANGE: newest version with stable Paper builds, see https://papermc.io/downloads/paper
+      # Worlds can't be downgraded, so only raise this on purpose.
+      VERSION: "26.3"
+      MOTD: "Welcome chat" # CHANGE
+      DIFFICULTY: "hard"
+      ENFORCE_SECURE_PROFILE: "FALSE"
+      MEMORY: "4G"
+      USE_AIKAR_FLAGS: "true"
+      VIEW_DISTANCE: 10
+      SIMULATION_DISTANCE: 8
+      MODRINTH_PROJECTS: "chunky"
+    volumes:
+      - ./data:/data
+    restart: unless-stopped
+    stop_grace_period: 120s

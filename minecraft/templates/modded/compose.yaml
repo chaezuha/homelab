@@ -1,0 +1,39 @@
+# CurseForge modpack template. Copy this folder, then edit the lines marked CHANGE.
+# Needs a .env file next to it containing: CF_API_KEY='your-key'
+name: mc-modded # CHANGE: must be unique
+
+services:
+  mc:
+    # CHANGE if needed. Usual Java version by Minecraft version:
+    #   1.18 - 1.20.4 -> stable-java17 (some packs want 21)
+    #   1.20.5 - 1.21.x -> stable-java21
+    #   26.x -> stable-java25
+    image: itzg/minecraft-server:stable-java21
+    tty: true
+    stdin_open: true
+    ports:
+      - "25565:25565"
+    environment:
+      EULA: "TRUE"
+      TYPE: "AUTO_CURSEFORGE"
+      CF_API_KEY: "${CF_API_KEY}"
+      # CHANGE: link to one exact pack file, so the pack never updates on its own.
+      # Use the normal file, not the "server pack" one.
+      CF_PAGE_URL: "https://www.curseforge.com/minecraft/modpacks/PACK-NAME/files/FILE-ID"
+      # Only if the server needs mods the pack marks as client-only:
+      # CF_FORCE_INCLUDE_MODS: |
+      #   some-mod
+      # CF_FORCE_SYNCHRONIZE: "true"
+      MOTD: "Fight On!"
+      DIFFICULTY: "hard"
+      ENFORCE_SECURE_PROFILE: "FALSE"
+      MEMORY: "8G"
+      USE_AIKAR_FLAGS: "true"
+      MAX_TICK_TIME: -1 # Don't kill the server on a long lag spike
+      VIEW_DISTANCE: 8
+      SIMULATION_DISTANCE: 6
+      MODRINTH_PROJECTS: "chunky" # Pre-generates chunks
+    volumes:
+      - ./data:/data
+    restart: unless-stopped
+    stop_grace_period: 120s

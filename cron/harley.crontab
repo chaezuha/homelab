@@ -1,3 +1,3 @@
-*/5 * * * * curl -s https://link-ip.nextdns.io/<profile>/<key>
+*/5 * * * * . /home/harley/homelab/cron/.env && curl -fsS -m 10 "https://link-ip.nextdns.io/$NEXTDNS_PROFILE/$NEXTDNS_KEY" > /dev/null
 0 */6 * * * /usr/bin/rclone sync filen:/Archive /srv/filen-archive --log-file /home/harley/logs/rclone-sync.log
 45 */6 * * * /usr/bin/rclone sync /home/harley/homelab/syncthing/data/documents filen:/Syncthing --log-file /home/harley/logs/rclone-syncthing.log
